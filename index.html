@@ -1,0 +1,344 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relationship Flags Table</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        h1 {
+            text-align: center;
+            padding: 20px;
+            background-color: #333;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .red-flag {
+            background-color: #ffebee;
+            color: #c62828;
+        }
+
+        .green-flag {
+            background-color: #e8f5e8;
+            color: #2e7d32;
+        }
+
+        .active {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); box-shadow: 0 0 15px rgba(255, 0, 0, 0.5); }
+            100% { transform: scale(1); }
+        }
+
+        .image-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .image-modal img {
+            max-width: 80%;
+            max-height: 80%;
+            border-radius: 8px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+        }
+
+        .color-change {
+            animation: colorShift 2s ease-in-out infinite;
+        }
+
+        @keyframes colorShift {
+            0% { filter: hue-rotate(0deg) saturate(1); }
+            25% { filter: hue-rotate(90deg) saturate(1.5); }
+            50% { filter: hue-rotate(180deg) saturate(2); }
+            75% { filter: hue-rotate(270deg) saturate(1.5); }
+            100% { filter: hue-rotate(360deg) saturate(1); }
+        }
+
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Relationship Flags Table</h1>
+        
+        <div class="table-container">
+            <table id="flagsTable">
+                <thead>
+                    <tr>
+                        <th>Red Flag</th>
+                        <th>Green Flag</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="red-flag">Ex Kinasal Kay Third Party</td>
+                        <td class="green-flag">Third Party</td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag">May Sabit</td>
+                        <td class="green-flag">Third Wheel</td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag">Bisto</td>
+                        <td class="green-flag">Rebound</td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag">Hindi Makamove On Kasi May Iba</td>
+                        <td class="green-flag">Concubinage</td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag">Adultery</td>
+                        <td class="green-flag">Polygamy</td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag">Monogamy</td>
+                        <td class="green-flag">Open Relationship</td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag">Bigamy</td>
+                        <td class="green-flag">No Jealous</td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag">Close Relationship</td>
+                        <td class="green-flag">No Marriage</td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag">Jealous</td>
+                        <td class="green-flag">No Break Ups</td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag">Marriage 1 is to 1 only</td>
+                        <td class="green-flag">No Heartaches</td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag">Break Up</td>
+                        <td class="green-flag">No Exes</td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag">Heartaches</td>
+                        <td class="green-flag">No Divorce</td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag">Divorce</td>
+                        <td class="green-flag">No Annulment</td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag">Annulment</td>
+                        <td class="green-flag">No Marriage But Faithful And Loyal</td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag">Not Faithful and Disloyalty</td>
+                        <td class="green-flag">No Fool</td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag">Rejection</td>
+                        <td class="green-flag">Bago vs. Ex</td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag">Hindi Makamove On</td>
+                        <td class="green-flag">Bagong Taon Bagong Ex</td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag">Iwan let go pass</td>
+                        <td class="green-flag">Acceptance</td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag">Maling tao</td>
+                        <td class="green-flag">Move On</td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag">Immature</td>
+                        <td class="green-flag">Stay</td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag">Ayaw</td>
+                        <td class="green-flag">Tamang tao</td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag">Napapalitan</td>
+                        <td class="green-flag">Mature</td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag">Temporary</td>
+                        <td class="green-flag">Gusto</td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag">Platonic friendzones</td>
+                        <td class="green-flag">Hindi Napapalitan</td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag">Utak</td>
+                        <td class="green-flag">Permanent</td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag">Iyak nagdradrama kasi may iba.</td>
+                        <td class="green-flag">Committed relationships</td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag"></td>
+                        <td class="green-flag">Utak at Puso</td>
+                    </tr>
+                    <tr>
+                        <td class="red-flag"></td>
+                        <td class="green-flag">Walang drama</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="image-modal">
+        <span class="close-btn">&times;</span>
+        <img id="modalImage" src="" alt="">
+    </div>
+
+    <script>
+        // Get elements
+        const cells = document.querySelectorAll('td');
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+        const closeBtn = document.querySelector('.close-btn');
+
+        // Add click event listeners to all table cells
+        cells.forEach(cell => {
+            cell.addEventListener('click', function() {
+                // Show image modal
+                showImage(this.textContent.trim());
+                
+                // Apply visual effects
+                applyEffects(this);
+                
+                // Speak the text
+                speakText(this.textContent.trim());
+            });
+        });
+
+        // Close modal when clicking the close button or outside the image
+        closeBtn.addEventListener('click', closeModal);
+        window.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        function showImage(text) {
+            // Generate image URL based on text
+            const imageUrl = `https://picsum.photos/seed/${text.replace(/\s+/g, '')}/600/400.jpg`;
+            modalImg.src = imageUrl;
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        function applyEffects(element) {
+            // Remove previous active classes
+            element.classList.remove('active', 'color-change', 'glow-effect');
+            
+            // Add new effects
+            setTimeout(() => {
+                element.classList.add('active');
+                setTimeout(() => {
+                    element.classList.remove('active');
+                    element.classList.add('color-change');
+                    setTimeout(() => {
+                        element.classList.remove('color-change');
+                        element.classList.add('glow-effect');
+                        setTimeout(() => {
+                            element.classList.remove('glow-effect');
+                        }, 2000);
+                    }, 2000);
+                }, 2000);
+            }, 10);
+        }
+
+        function speakText(text) {
+            // Check if browser supports speech synthesis
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'tl-PH'; // Tagalog language
+                utterance.rate = 0.8; // Slower rate for better understanding
+                utterance.pitch = 1;
+                utterance.volume = 1;
+                
+                // Cancel any ongoing speech
+                speechSynthesis.cancel();
+                
+                // Speak the text
+                speechSynthesis.speak(utterance);
+            } else {
+                console.log('Speech synthesis not supported in this browser.');
+            }
+        }
+    </script>
+</body>
+</html>
